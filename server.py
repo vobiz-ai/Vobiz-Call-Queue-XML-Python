@@ -3,7 +3,7 @@
 ==================================================================================
 YOUR APP / AGENTS interact via:
   POST /agents                    → agent registers as available
-                                    body: {"number": "+91...", "name": "Raj"}
+                                    body: {"number": "+15550003333", "name": "Ada"}
   DELETE /agents/{number}         → agent goes offline
   GET  /agents                    → list all available agents
   GET  /queue/status              → callers waiting + agent count
@@ -32,16 +32,17 @@ from pyngrok import ngrok, conf
 
 from queue_store import QueueStore
 
-load_dotenv(dotenv_path="../../.env")
+# Load the .env sitting next to this file, whatever the working directory is.
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 HTTP_PORT = int(os.getenv("HTTP_PORT", "8000"))
 NGROK_AUTH_TOKEN = os.getenv("NGROK_AUTH_TOKEN", "")
 PUBLIC_URL = os.getenv("PUBLIC_URL", "").rstrip("/")
 FROM_NUMBER = os.getenv("FROM_NUMBER", "")
-HOLD_MUSIC_URL = os.getenv(
-    "HOLD_MUSIC_URL",
-    "https://actions.google.com/sounds/v1/alarms/beep_short.ogg",
-)
+AGENT_NUMBER = os.getenv("AGENT_NUMBER", "").strip() or FROM_NUMBER
+DEFAULT_HOLD_MUSIC_URL = "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+# An empty value in .env falls back to the default beep.
+HOLD_MUSIC_URL = os.getenv("HOLD_MUSIC_URL", "").strip() or DEFAULT_HOLD_MUSIC_URL
 MAX_WAIT_CYCLES = int(os.getenv("MAX_WAIT_CYCLES", "2"))  # 2 cycles for demo
 HOLD_WAIT_SECS = int(os.getenv("HOLD_WAIT_SECS", "10"))  # 10s hold per cycle
 
@@ -52,7 +53,7 @@ logger = logging.getLogger("call_queue")
 
 app = FastAPI(title="Call Queue — Vobiz Example 06")
 BASE_URL: str = ""
-queue = QueueStore(fallback_number=FROM_NUMBER)
+queue = QueueStore(fallback_number=AGENT_NUMBER)
 
 # Per-call attempt counter (in-memory)
 call_attempts: dict[str, int] = {}
@@ -207,7 +208,9 @@ async def dial_complete(request: Request):
     call_uuid = request.query_params.get("call_uuid", "unknown")
     agent_number = request.query_params.get("agent", "")
 
-    if status == "answer":
+    # Vobiz reports the final Dial result as completed / busy / failed /
+    # cancel / timeout / no-answer. "completed" means the legs were bridged.
+    if status == "completed":
         queue.caller_connected(call_uuid, agent_number)
         call_attempts.pop(call_uuid, None)
         logger.info(f"Call connected to agent {agent_number} — CallUUID={call_uuid}")
