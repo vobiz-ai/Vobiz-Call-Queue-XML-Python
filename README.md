@@ -1,6 +1,6 @@
-# 06 — Call Queue with Hold Music
+# Vobiz XML — Call Queue with Hold Music
 
-Puts callers on hold and retries connecting to an agent on each cycle. After a configurable number of failed attempts, the caller is offered the option to leave a voicemail.
+A Python sample app that uses Vobiz XML to put callers on hold and retry connecting to an available agent on each cycle. After a configurable number of failed attempts, the caller is offered the option to leave a voicemail.
 
 ## Call Flow
 
@@ -86,3 +86,22 @@ python server.py
 - `<Record>` — fallback voicemail
 - `<Redirect>` — loops between hold cycles
 - `<Hangup>` — ends the call
+
+---
+
+## Built by Team Vobiz
+
+[Vobiz](https://vobiz.ai) is a programmable voice & SIP-trunking platform for
+voice APIs, SIP trunking, and AI voice agents. This repository is built and
+maintained by the Vobiz team.
+
+**Maintainer:** Piyush Sahoo — [piyush@vobiz.ai](mailto:piyush@vobiz.ai) · [LinkedIn](https://www.linkedin.com/in/piyush-s713/)
+
+Questions, or want to talk through an integration? Open an issue on this repo,
+or reach out directly at [piyush@vobiz.ai](mailto:piyush@vobiz.ai).
+
+**Useful links:** [Docs](https://docs.vobiz.ai) · [API reference](https://docs.vobiz.ai/api-reference) · [Sign up](https://vobiz.ai)
+
+## License
+
+[MIT](./LICENSE) © Vobiz
