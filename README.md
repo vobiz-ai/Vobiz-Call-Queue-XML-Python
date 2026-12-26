@@ -159,5 +159,3 @@ Vobiz calls `/answer` (the **Answer URL**), `/queue-hold`, `/queue-try-agent`, `
 ## License
 
 [MIT](./LICENSE) © Vobiz
-
-**Maintainer:** Piyush Sahoo · [LinkedIn](https://www.linkedin.com/in/piyush-s713/)
