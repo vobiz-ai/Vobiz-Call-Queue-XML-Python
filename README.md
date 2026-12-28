@@ -34,8 +34,8 @@ Put callers in a queue with hold music while your server dials available agents 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/vobiz-ai/Vobiz-Call-Queue-XML-Python.git
-cd Vobiz-Call-Queue-XML-Python
+git clone https://github.com/vobiz-ai/vobiz-xml-call-queue.git
+cd vobiz-xml-call-queue
 ```
 
 ### 2. Install the dependencies
@@ -145,14 +145,14 @@ Vobiz calls `/answer` (the **Answer URL**), `/queue-hold`, `/queue-try-agent`, `
 
 - [Docs page for this example](https://www.vobiz.ai/docs/examples/vobiz-call-queue-xml-python)
 - [Reference](./REFERENCE.md): the full call flow, file layout, endpoints and customization notes
-- [Multi-level IVR menu with VobizXML and Python](https://github.com/vobiz-ai/Vobiz-IVR-XML-Python): route callers with a menu before the queue.
-- [Voicemail recording system with VobizXML](https://github.com/vobiz-ai/Vobiz-Voicemail-XML-Python): a voicemail box on its own.
+- [Multi-level IVR menu with VobizXML and Python](https://github.com/vobiz-ai/vobiz-xml-ivr): route callers with a menu before the queue.
+- [Voicemail recording system with VobizXML](https://github.com/vobiz-ai/vobiz-xml-voicemail): a voicemail box on its own.
 - [Dial XML element: connect the call to others](https://www.vobiz.ai/docs/xml/dial): every `<Dial>` attribute.
 - [Record XML element: record calls and messages](https://www.vobiz.ai/docs/xml/record): every `<Record>` attribute.
 
 ## Support
 
-- **A problem with this example:** [open an issue](https://github.com/vobiz-ai/Vobiz-Call-Queue-XML-Python/issues).
+- **A problem with this example:** [open an issue](https://github.com/vobiz-ai/vobiz-xml-call-queue/issues).
 - **Your account, your numbers or a live call:** in the [Vobiz Console](https://console.vobiz.ai), click **Support** > **Submit a Ticket**. Include the call UUID and the time of the call. Never share your Auth Token.
 - **Platform status:** [status.vobiz.ai](https://status.vobiz.ai)
 
